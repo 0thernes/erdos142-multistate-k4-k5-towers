@@ -1,0 +1,16 @@
+'MultistateTowers.DigitLiftK4.k4_cost_vanishes_on_affine' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_quadratic_energy_identity' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_five_ninths_unique_bad_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_finite_radix_s1_s3_s5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_five_ninths_density_and_constant_bracket' does not depend on any axioms
+'MultistateTowers.MultiBandK6.k6_farkas_column_zero_sum' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.MultiBandK6.k6_four_band_eleven_eighteenths_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultistateTowers.MultiBandK6.k6_feasible_counts' does not depend on any axioms
+'MultistateTowers.MultiBandK6.k6_beats_twoband_three_fifths' does not depend on any axioms
+'MultistateTowers.BregmanStability.odd_group_second_variation_eq' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.BregmanStability.odd_group_zero_hessian_on_tangent' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.BregmanStability.bregman_critical_beta_gpu_brackets' does not depend on any axioms
+'MultistateTowers.BregmanStability.corner_to_3ap_projection' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.BregmanStability.corners_constant_improves_deldor14' does not depend on any axioms

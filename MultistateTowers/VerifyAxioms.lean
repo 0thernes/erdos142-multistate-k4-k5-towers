@@ -1,0 +1,16 @@
+import MultistateTowers
+
+#print axioms MultistateTowers.DigitLiftK4.k4_cost_vanishes_on_affine
+#print axioms MultistateTowers.DigitLiftK4.k4_quadratic_energy_identity
+#print axioms MultistateTowers.DigitLiftK4.k4_five_ninths_unique_bad_path
+#print axioms MultistateTowers.DigitLiftK4.k4_finite_radix_s1_s3_s5
+#print axioms MultistateTowers.DigitLiftK4.k4_five_ninths_density_and_constant_bracket
+#print axioms MultistateTowers.MultiBandK6.k6_farkas_column_zero_sum
+#print axioms MultistateTowers.MultiBandK6.k6_four_band_eleven_eighteenths_certified
+#print axioms MultistateTowers.MultiBandK6.k6_feasible_counts
+#print axioms MultistateTowers.MultiBandK6.k6_beats_twoband_three_fifths
+#print axioms MultistateTowers.BregmanStability.odd_group_second_variation_eq
+#print axioms MultistateTowers.BregmanStability.odd_group_zero_hessian_on_tangent
+#print axioms MultistateTowers.BregmanStability.bregman_critical_beta_gpu_brackets
+#print axioms MultistateTowers.BregmanStability.corner_to_3ap_projection
+#print axioms MultistateTowers.BregmanStability.corners_constant_improves_deldor14

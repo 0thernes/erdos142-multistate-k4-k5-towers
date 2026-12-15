@@ -1,0 +1,29 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: MultistateTowers ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\19_multistate_k4_k5_towers_and_bregman
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] lake build: exit=0 (0.20s)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.80s)
+'MultistateTowers.DigitLiftK4.k4_cost_vanishes_on_affine' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_quadratic_energy_identity' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_five_ninths_unique_bad_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_finite_radix_s1_s3_s5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultistateTowers.DigitLiftK4.k4_five_ninths_density_and_constant_bracket' does not depend on any axioms
+'MultistateTowers.MultiBandK6.k6_farkas_column_zero_sum' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.MultiBandK6.k6_four_band_eleven_eighteenths_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultistateTowers.MultiBandK6.k6_feasible_counts' does not depend on any axioms
+'MultistateTowers.MultiBandK6.k6_beats_twoband_three_fifths' does not depend on any axioms
+'MultistateTowers.BregmanStability.odd_group_second_variation_eq' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.BregmanStability.odd_group_zero_hessian_on_tangent' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.BregmanStability.bregman_critical_beta_gpu_brackets' does not depend on any axioms
+'MultistateTowers.BregmanStability.corner_to_3ap_projection' depends on axioms: [propext, Quot.sound]
+'MultistateTowers.BregmanStability.corners_constant_improves_deldor14' does not depend on any axioms
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.78s)
+[PASS] leanchecker --fresh MultistateTowers: exit=0 (43.36s)
+[PASS] leanexport (6,001,320 B in 1.17s) -> nanoda_bin 0.4.19 (Rust kernel, 14 decls, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (4.72s)
+       nanoda output: Checked 2060 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 3.49s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition
+[PASS] Independent Python oracle: exit=0 (0.06s)

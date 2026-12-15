@@ -1,0 +1,7 @@
+name = "MultistateTowers"
+version = "1.0.0"
+defaultTargets = ["MultistateTowers"]
+
+[[lean_lib]]
+name = "MultistateTowers"
+moreLeanArgs = ["-DautoImplicit=false"]

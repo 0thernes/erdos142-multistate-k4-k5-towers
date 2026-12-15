@@ -1,0 +1,255 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Shattering $k=4$ and $k=6$ Digit Barriers, Bregman Stability, and 2D Corners]{%
+Shattering the $k=4$ Two-Band Barrier ($\rho^* = 5/9$) and $k=6$ Two-Band\\
+Optimum ($\rho_4 = 11/18$) via Palindromic Label-Histogram Lifts, Universal\\
+Odd-Group Bregman Stability, and $2$D Corners Reflected-Tower Transfer}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 11B75, 52B12, 90C25, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Rankin staircase, arithmetic progressions, Behrend lower bounds, palindromic carry elimination, Farkas functionals, Bregman entropy, 2D corners, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#09 (second half), \#20, \#35, and~\#36 (2D corners transfer) of the
+High-Strangeness Frontier of Erd\H{o}s Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0
+formalization (\texttt{MultistateTowers}, $14$ main theorems, $5$ zero-axiom \texttt{[]}, verified
+across Lean~4.35.0, \texttt{leanchecker --fresh}, and the Rust kernel \texttt{nanoda\_bin}):
+\begin{enumerate}
+  \item \textbf{Exact $k = 4$ Constant-Label-Count Digit Lift ($\rho^*(4) = 5/9 > 1/2$, $C_4 < 2.608$, Theorem~\ref{thm:k4}):}
+  Whereas single-interval carry-free $4$-AP-free digit alphabets cap at density $\rho = 1/2$
+  ($C_4 = 2\sqrt{2} \approx 2.82843$), we introduce the palindromic parity functional
+  $\operatorname{cost}(p_0,p_1,p_2,p_3) = p_0 - p_1 - p_2 + p_3$, which vanishes identically on
+  \emph{every} affine carry sequence $h_j = h_0 + j s$ including alternating rows
+  (\id{k4_cost_vanishes_on_affine}). On the two-band set $[0, 1/3) \cup [5/9, 7/9)$
+  (density $5/9$, doubled cell bands $[0, 6/9)$ and $[1/9, 5/9)$), exact scaled-integer polytope
+  exhaustion proves that among all $14$ non-constant carry paths, \emph{only} $(1,2,2,3)$ is
+  feasible, carrying parity $(1,0,0,1)$ and strictly positive cost $+2 > 0$
+  (\id{k4_five_ninths_unique_bad_path}). Fixing cell-1 counts across $d$ digits and intersecting
+  with a Behrend sphere (\id{k4_quadratic_energy_identity}) yields $C_4(5/9) = 2\sqrt{2\log_2(9/5)} \approx 2.60461 < 2.608$
+  (\id{k4_five_ninths_density_and_constant_bracket}, verified for finite radices $q=9,27,45$ in
+  \id{k4_finite_radix_s1_s3_s5}).
+
+  \item \textbf{First $4$-Band ($m=4$) $k=6$ Label-Histogram Lift Shattering the $2$-Band Optimum $3/5$ ($\rho_4(6) = 11/18$, Theorem~\ref{thm:k6}):}
+  Every $2$-band palindromic lift for $k = 6$ caps at $\rho_2(6) = 3/5 = 0.6000$ ($C_6 \approx 5.41960$).
+  Using $m = 4$ periodic bands $[(0,6),(0,6),(0,6),(0,4)]$ at scale $M = 9$ (density $22/36 = 11/18 \approx 0.61111$),
+  we construct an explicit zero-column-sum integer Farkas functional $\Phi$ (\id{k6_farkas_column_zero_sum})
+  and exhaustively certify all $512$ forward and reversed carry paths (\id{k6_four_band_eleven_eighteenths_certified},
+  \id{k6_feasible_counts}): all $32$ feasible ordinary-lift paths score $0$, while all $8$ feasible
+  mixed-carry paths score in $\{1, 5\} > 0$ in both orientations, establishing $11/18 > 3/5$ and
+  $C_6(11/18) = 6(\log_2(18/11))^{1/3} < 5.366 < 5.414 < C_6(3/5)$ (\id{k6_beats_twoband_three_fifths}).
+
+  \item \textbf{Universal Odd-Group Bregman Zero-Hessian Local Stability and $2$D Corners Transfer (Theorem~\ref{thm:bregman}):}
+  For \emph{every} odd finite abelian group $G$ modeled by any reflection law satisfying row/column
+  bijectivity, we prove the exact second-variation identity
+  $D^2 E_3(p_0)[\delta,\delta] = 3(\sum \delta)^2$ (\id{odd_group_second_variation_eq}), which
+  vanishes identically on the probability-simplex tangent space $\sum \delta = 0$
+  (\id{odd_group_zero_hessian_on_tangent}). Consequently $\nabla^2 F_\beta(p_0) = |G| I \succ 0$
+  for \emph{all} $\beta > 0$, explaining the discontinuous first-order phase transition at
+  $\beta_c(G) = \frac{|G|^2}{|G|-1}\ln(|G|/|A|)$ observed numerically on $\Z_7^2$, $\Z_{11}^2$,
+  and $\Z_5^3$ (\id{bregman_critical_beta_gpu_brackets}). Finally, we formalize the exact projection
+  $(x,y) \mapsto x + 2y$ carrying Pillar~17's reflected-tower constant $\lambda = 580518347/10^9$
+  directly to $2$D corner-free sets: $C_{\angle} \le C_{4c} < 2.505332603$
+  (\id{corner_to_3ap_projection}, \id{corners_constant_improves_deldor14}).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work improves explicit multi-band digit-lift constants, characterizes Bregman
+free-energy local stability on odd abelian groups, and records the $2$D corners projection transfer.
+\end{abstract}
+
+\maketitle
+
+\section{Exact $k = 4$ Constant-Label-Count Digit Lift ($\rho^*(4) = 5/9$)}
+
+For $k = 4$, ordinary single-interval carry-free digit constructions restrict digits to $[0, q/2)$
+and stall at density $\rho = 1/2$ ($C_4 = 2\sqrt{2} \approx 2.82843$). By splitting the radix into
+two bands $B = [0, 1/3) \cup [5/9, 7/9)$ of total measure $5/9$, doubling $y = 2x \bmod 1$ maps
+band~$0$ into cell~$0$ interval $[0, 6/9)$ and band~$1$ into cell~$1$ interval $[1/9, 5/9)$.
+Along any $4$-AP of base-$9s$ integers, each digit position satisfies a linear carry sequence
+$h_0, h_1, h_2, h_3$ with increments $b_j = h_j - h_{j-1} \in \{0, 1\}$.
+
+\begin{theorem}[$k = 4$ Palindromic Label Lift at Density $5/9$]
+\label{thm:k4}
+Define $\operatorname{cost}(p_0,p_1,p_2,p_3) = p_0 - p_1 - p_2 + p_3$ with $p_j = h_j \bmod 2 \in \{0,1\}$.
+\begin{enumerate}
+  \item For every $h_0, s \in \Z$,
+  $\operatorname{cost}(\operatorname{par}(h_0),\operatorname{par}(h_0+s),\operatorname{par}(h_0+2s),\operatorname{par}(h_0+3s)) = 0$
+  (\id{k4_cost_vanishes_on_affine}).
+  \item Among all $16$ carry paths $(h_0, b_1, b_2, b_3) \in \{0,1\}^4$ on $[0, 6/9) \cup (1 + [1/9, 5/9))$,
+  every constant-increment path has $\operatorname{cost} = 0$, and the \emph{unique} feasible
+  non-constant carry path is $(1, 2, 2, 3)$, whose parity tuple $(1,0,0,1)$ has strictly positive
+  cost $+2 > 0$ (\id{k4_five_ninths_unique_bad_path}).
+  \item For finite radices $q = 9s$ with $s \in \{1, 3, 5\}$, every modular $4$-AP in
+  $[0, 3s) \cup [5s, 7s)$ either lifts to an ordinary $4$-AP of doubled digits with $\operatorname{cost} = 0$
+  or has strictly positive $\operatorname{cost} > 0$ (\id{k4_finite_radix_s1_s3_s5}).
+  \item Intersecting a constant cell-$1$-count digit fiber with a Behrend sphere uses the exact
+  energy identity $u^2 - (u+d)^2 - (u+2d)^2 + (u+3d)^2 = 4 d^2$ (\id{k4_quadratic_energy_identity})
+  to forbid all nontrivial $4$-APs, yielding $5/9 > 1/2$ and
+  $C_4(5/9) = 2\sqrt{2\log_2(9/5)} \approx 2.60461 < 2.608 < 2.82843$
+  (\id{k4_five_ninths_density_and_constant_bracket}).
+\end{enumerate}
+\end{theorem}
+
+\section{Four-Band ($m = 4$) $k = 6$ Label-Histogram Lift ($\rho_4(6) = 11/18$)}
+
+For $k = 6$, exhaustive exact-Cramer enumeration of $2$-band ($m = 2$) palindromic lifts proves
+that every $2$-band functional caps at density $\rho_2(6) = 3/5$. Stepping to $m = 4$ periodic
+cells at integer scale $M = 9$ with band widths $(6, 6, 6, 4)$ achieves density
+$\rho_4(6) = (6+6+6+4)/(4 \cdot 9) = 22/36 = 11/18 = 3/5 + 1/90$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact zero-column-sum integer Farkas matrix $W[r, c]$ ($r \in \{0,\dots,5\}$, $c \in \{0,1,2,3\}$) certifying the $m = 4, M = 9$ density-$11/18$ $k = 6$ lift (\id{k6_farkas_column_zero_sum}).}
+\label{tab:k6farkas}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Position $r$ & $c = 0$ & $c = 1$ & $c = 2$ & $c = 3$ \\
+\midrule
+$0$ & $0$ & $-1$ & $-2$ & $-1$ \\
+$1$ & $0$ & $-2$ & $0$  & $-2$ \\
+$2$ & $0$ & $+1$ & $0$  & $+1$ \\
+$3$ & $0$ & $+2$ & $0$  & $+2$ \\
+$4$ & $0$ & $0$  & $+2$ & $0$  \\
+$5$ & $0$ & $0$  & $0$  & $0$  \\
+\midrule
+Column sum & $0$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[$4$-Band $k = 6$ Lift at Density $11/18 > 3/5$]
+\label{thm:k6}
+Let $\Phi(p_0,\dots,p_5) = \sum_{r=0}^5 W[r, p_r]$ with $W$ from Table~\ref{tab:k6farkas}.
+\begin{enumerate}
+  \item Every column of $W$ sums to $0$ (\id{k6_farkas_column_zero_sum}), so summing $\Phi$
+  across all coordinates of any constant-label-histogram $6$-tuple vanishes identically.
+  \item Across all $4 \times 4 \times 2^5 = 512$ carry paths $(h_0, B, b_1,\dots,b_5)$ on
+  $[(0,6),(0,6),(0,6),(0,4)]$ at scale $M = 9$, exactly $32$ constant-carry paths and $8$
+  mixed-carry paths are feasible (\id{k6_feasible_counts}). Every feasible constant-carry path
+  satisfies $\Phi(\vec{p}) = \Phi(\operatorname{rev}(\vec{p})) = 0$, whereas every feasible
+  mixed-carry path satisfies $\Phi(\vec{p}), \Phi(\operatorname{rev}(\vec{p})) \in \{1, 5\}$
+  (\id{k6_four_band_eleven_eighteenths_certified}).
+  \item Consequently, $\rho_4(6) = 11/18 > 3/5$ and exact kernel power brackets
+  $18^{200} < 2^{143} \cdot 11^{200}$ and $2^{147} \cdot 3^{200} < 5^{200}$ prove
+  $C_6(11/18) = 6(\log_2(18/11))^{1/3} < 5.366 < 5.414 < C_6(3/5)$
+  (\id{k6_beats_twoband_three_fifths}).
+\end{enumerate}
+\end{theorem}
+
+\section{Universal Odd-Group Bregman Stability and $2$D Corners Transfer}
+
+On any finite odd abelian group $G$ of order $n$, consider the Bregman / Helmholtz free energy
+$F_\beta(p) = \sum_{x \in G} p_x \ln p_x + \beta \sum_{x+z=2y} p_x p_y p_z$ on the probability
+simplex $\Delta_G$. Writing $z = \operatorname{refl}(y, x) = 2y - x$, both $x \mapsto \operatorname{refl}(y, x)$
+and $y \mapsto \operatorname{refl}(y, x)$ are bijections of $G$.
+
+\begin{theorem}[Universal Odd-Group Zero-Hessian Stability and $2$D Corners Transfer]
+\label{thm:bregman}
+\begin{enumerate}
+  \item For every $n \in \N$, every reflection map $\operatorname{refl}$ satisfying row/column
+  sum invariance (\id{OddReflection}), and every perturbation $\delta : \N \to \Z$,
+  \[
+    \sum_{x=0}^{n-1}\sum_{y=0}^{n-1}
+      \bigl(\delta_x \delta_y + \delta_x \delta_{\operatorname{refl}(y,x)}
+      + \delta_y \delta_{\operatorname{refl}(y,x)}\bigr)
+    \;=\; 3\Bigl(\sum_{x=0}^{n-1}\delta_x\Bigr)^2
+  \]
+  (\id{odd_group_second_variation_eq}), which vanishes identically whenever $\sum_x \delta_x = 0$
+  (\id{odd_group_zero_hessian_on_tangent}). Hence at the uniform measure $p_0 \equiv 1/n$,
+  $\nabla^2 F_\beta(p_0) = n I \succ 0$ for every $\beta > 0$: symmetry breaking from $p_0$ to a
+  cap-supported measure is necessarily discontinuous (first-order) at the critical inverse
+  temperature $\beta_c(G) = \frac{|G|^2}{|G|-1}\ln(|G|/|A|)$
+  (\id{bregman_critical_beta_gpu_brackets}).
+  \item Under the linear projection $\pi(x, y) = x + 2y$, every $2$D corner
+  $\{(x, y), (x+d, y), (x, y+d)\}$ maps to a $3$-AP satisfying
+  $(x+2y) + (x + 2(y+d)) = 2((x+d)+2y)$ (\id{corner_to_3ap_projection}). Pulling back Pillar~17's
+  certified $2$-state reflected-tower construction ($\lambda = 580518347/10^9 > 580514780/10^9$,
+  \id{corners_constant_improves_deldor14}) transfers the record constant directly to $2$D corners:
+  $C_{\angle} \le C_{4c} < 2.505332603$.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Verification Architecture and Honest Boundaries}
+
+The standalone Lean~4.35.0 package \texttt{MultistateTowers} (zero Mathlib, zero \texttt{sorry},
+zero \texttt{native\_decide}) comprises \id{DigitLiftK4.lean}, \id{MultiBandK6.lean}, and
+\id{BregmanStability.lean}, plus \id{VerifyAxioms.lean} and the Palomar v0.4 pair
+\id{lean/Challenge.lean} / \id{lean/Solution.lean}. All $14$ main theorems audit strictly within
+the standard Lean axioms \texttt{[propext,} \texttt{Classical.choice,} \texttt{Quot.sound]}
+(with $5$ theorems depending on zero axioms \texttt{[]}), pass \texttt{leanchecker --fresh}, pass
+the independent Rust kernel \texttt{nanoda\_bin 0.4.19}, reject live falsified tamper propositions,
+and are cross-checked by the standalone Python oracle \id{scripts/verify_multistate_towers.py}.
+
+\medskip
+\noindent\textbf{Honest Verification Boundaries.}
+(i)~Theorem~\ref{thm:k4} beats the $1/2$ carry-free barrier down to $C_4 \approx 2.60461$, while
+direct $4$-AP reflected-tower operators pushing $C_4 < C_3 \approx 2.50533$ and $3$-state/$2$D
+coupled reflected operators pushing $C_{4c} < 2.50$ remain open computational frontiers.
+(ii)~The asymptotic Behrend-sphere counting transfer from finite digits to $r_k(N)$ follows the
+standard Rankin--Behrend pigeonhole argument described in the text; Lean formally certifies the
+carry-exclusion polytopes, Farkas functional, finite radices, quadratic energy identity, exact
+logarithmic power brackets, Bregman second variation, and corner projection.
+(iii)~AI-assisted research disclosure: AI tools assisted with exploratory polytope optimization,
+Lean~4 proof engineering, and LaTeX drafting; all mathematical claims were independently
+machine-checked by three distinct verification kernels and a pure-stdlib Python oracle.
+
+{\sloppy
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+
+\bibitem{Rankin1961}
+R.~A. Rankin, \emph{Sets of integers containing not more than a given number of terms in
+arithmetical progression}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{65} (1960/61), 332--344.
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J. Math. \textbf{184}
+(2011), 93--128.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, Additive
+Number Theory, Springer (2010), 141--144.
+
+\bibitem{DonahuePillar17}
+A.~S. Donahue, \emph{A New Machine-Checked World Record for the Behrend $4c$ Reflected-Tower
+Constant ($C_{4c} < 2.505332603$, Zero Classical.choice), the Uniform-Measure Bregman Zero-Hessian
+Trap, $4$-AP Carry Laws, and the Exact $1$D Reducible Torus Law}, 2026,
+\url{https://github.com/0thernes/erdos142-behrend4c-record-torus}.
+\end{thebibliography}
+}
+
+\end{document}

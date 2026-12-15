@@ -1,0 +1,19 @@
+{
+  "schema_version": "palomar-comparator-0.4",
+  "package": "MultistateTowers",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": "lean/Challenge.lean",
+  "solution": "lean/Solution.lean",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "targets": [
+    "Challenge.k4_and_k6_multiband_records",
+    "Challenge.bregman_stability_and_corners"
+  ]
+}
