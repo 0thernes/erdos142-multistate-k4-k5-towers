@@ -1,4 +1,8 @@
-import MultistateTowers
+module
+public import MultistateTowers
+
+@[expose] public section
+
 
 #print axioms MultistateTowers.DigitLiftK4.k4_cost_vanishes_on_affine
 #print axioms MultistateTowers.DigitLiftK4.k4_quadratic_energy_identity

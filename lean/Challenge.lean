@@ -1,4 +1,8 @@
-import MultistateTowers
+module
+public import MultistateTowers
+
+@[expose] public section
+
 
 namespace Challenge
 
