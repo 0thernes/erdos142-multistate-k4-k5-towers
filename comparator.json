@@ -1,19 +1,16 @@
 {
-  "schema_version": "palomar-comparator-0.4",
-  "package": "MultistateTowers",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "challenge": "lean/Challenge.lean",
-  "solution": "lean/Solution.lean",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MultistateTowers.Palomar.target_odd_group_bregman_zero_hessian",
+    "MultistateTowers.Palomar.target_k4_affine_cost_vanishes",
+    "MultistateTowers.Palomar.target_k4_quadratic_energy",
+    "MultistateTowers.Palomar.target_corners_to_3ap_projection",
+    "MultistateTowers.Palomar.target_k6_four_band_beats_three_fifths"
+  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
     "Quot.sound"
-  ],
-  "forbid_sorry": true,
-  "forbid_native_decide": true,
-  "forbid_custom_axioms": true,
-  "targets": [
-    "Challenge.k4_and_k6_multiband_records",
-    "Challenge.bregman_stability_and_corners"
   ]
 }

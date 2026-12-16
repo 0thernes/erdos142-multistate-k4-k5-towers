@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pillar 19B: Four-Band `k = 6` Label-Histogram Digit Lift Shattering `3/5` (`rho = 11/18`)
 

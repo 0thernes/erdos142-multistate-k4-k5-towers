@@ -1,7 +1,15 @@
 name = "MultistateTowers"
-version = "1.0.0"
-defaultTargets = ["MultistateTowers"]
+version = "1.0.1"
+defaultTargets = ["MultistateTowers", "Solution"]
 
 [[lean_lib]]
 name = "MultistateTowers"
+moreLeanArgs = ["-DautoImplicit=false"]
+
+[[lean_lib]]
+name = "Challenge"
+moreLeanArgs = ["-DautoImplicit=false"]
+
+[[lean_lib]]
+name = "Solution"
 moreLeanArgs = ["-DautoImplicit=false"]

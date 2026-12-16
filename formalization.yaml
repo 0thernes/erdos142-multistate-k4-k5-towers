@@ -1,21 +1,77 @@
-schema_version: "palomar-0.4"
-id: "0thernes-erdos142-Multistate_K4_K6_Bregman_Corners"
-title: "Shattering the k=4 Two-Band Barrier (rho* = 5/9) and k=6 Two-Band Optimum (rho_4 = 11/18) via Palindromic Label-Histogram Lifts, Universal Odd-Group Bregman Stability, and 2D Corners Reflected-Tower Transfer"
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-affiliation: "Independent Researcher, Spokane, Washington, USA"
-status: "preprint-not-peer-reviewed"
-lean_toolchain: "leanprover/lean4:v4.35.0"
-mathlib: false
-root_module: "MultistateTowers"
-challenge_file: "lean/Challenge.lean"
-solution_file: "lean/Solution.lean"
-axiom_audit_file: "MultistateTowers/VerifyAxioms.lean"
-axiom_scope: "Strictly within [propext, Classical.choice, Quot.sound] (14/14 main theorems; 5 theorems depend on ZERO axioms [])"
-target_theorems:
-  - "Challenge.k4_and_k6_multiband_records"
-  - "Challenge.bregman_stability_and_corners"
-paper_pdf: "dist/Donahue_2026_Multistate_K4_K6_Bregman_Corners.pdf"
-arxiv_tarball: "dist/arxiv_submission.tar.gz"
-license_code: "Apache-2.0"
-license_docs: "CC-BY-4.0"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: "k=4 Palindromic Digit Lift (5/9), 4-Band k=6 Farkas Lift (11/18), Universal Odd-Group Bregman Zero-Hessian Stability, and 2D Corners Transfer (Zero-Mathlib Lean 4)"
+  description: "Zero-Mathlib, constructive (zero Classical.choice on all Palomar targets) Lean 4.35.0 formalization of five universal theorems on higher-k digit lifts and odd-group Bregman stability for Erdos Problem #142: (1) universal vanishing of the 3-AP energy second variation at uniform measure on every finite odd abelian group; (2) affine vanishing of the palindromic k=4 parity cost; (3) exact k=4 quadratic Behrend-sphere energy identity; (4) universal 2D-corners to 3-AP projection; and (5) strict 4-band k=6 density separation 11/18 > 3/5."
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 68V15
+sources:
+- title: "k=4 Palindromic Digit Lift (5/9), 4-Band k=6 Farkas Lift (11/18), Universal Odd-Group Bregman Zero-Hessian Stability, and 2D Corners Transfer (Zero-Mathlib Lean 4)"
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-multistate-k4-k5-towers
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib Lean 4.35.0 formalization (preprint, not externally peer reviewed).
+status:
+  scope: "5 unconditional zero-Mathlib constructive Lean 4.35.0 theorems ([propext, Quot.sound] only, zero Classical.choice) plus 14 full-library theorems. Leaves breaking C_4c < 2.50 and Erdos Problem #142 open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: MultistateTowers.Palomar.target_odd_group_bregman_zero_hessian
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: MultistateTowers.Palomar.target_k4_affine_cost_vanishes
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: MultistateTowers.Palomar.target_k4_quadratic_energy
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: MultistateTowers.Palomar.target_corners_to_3ap_projection
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: MultistateTowers.Palomar.target_k6_four_band_beats_three_fifths
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, verification criteria, and review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, Rust nanoda_bin 0.4.19, -DwarningAsError=true.
+  notes: AI-assisted formalization under human mathematical oversight; zero sorry, zero native_decide.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 (-DwarningAsError=true), leanchecker --fresh, Rust nanoda_bin 0.4.19, and Ubuntu CI.

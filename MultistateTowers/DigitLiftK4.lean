@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pillar 19A: Exact Constant-Label-Count `k = 4` Digit Lift (`rho* = 5/9`)
 
