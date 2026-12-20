@@ -3,7 +3,7 @@
 version: v0.4
 project:
   name: "k=4 Palindromic Digit Lift (5/9), 4-Band k=6 Farkas Lift (11/18), Universal Odd-Group Bregman Zero-Hessian Stability, and 2D Corners Transfer (Zero-Mathlib Lean 4)"
-  description: "Zero-Mathlib, constructive (zero Classical.choice on all Palomar targets) Lean 4.35.0 formalization of five universal theorems on higher-k digit lifts and odd-group Bregman stability for Erdos Problem #142: (1) universal vanishing of the 3-AP energy second variation at uniform measure on every finite odd abelian group; (2) affine vanishing of the palindromic k=4 parity cost; (3) exact k=4 quadratic Behrend-sphere energy identity; (4) universal 2D-corners to 3-AP projection; and (5) strict 4-band k=6 density separation 11/18 > 3/5."
+  description: "The root solution proves a quadratic cancellation under the OddReflection laws and a zero-sum condition, two identities for four terms, the corner projection identity, and two integer inequalities involving 11/18. The last target compares constants. It gives no global optimality theorem for multiband constructions."
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -30,7 +30,7 @@ sources:
   author_endorsement: participated
   note: Original zero-Mathlib Lean 4.35.0 formalization (preprint, not externally peer reviewed).
 status:
-  scope: "5 unconditional zero-Mathlib constructive Lean 4.35.0 theorems ([propext, Quot.sound] only, zero Classical.choice) plus 14 full-library theorems. Leaves breaking C_4c < 2.50 and Erdos Problem #142 open."
+  scope: "5 root targets under the stated hypotheses. The auxiliary and library evidence overlaps. Proof counts exclude the two statement templates. Erdős problem 142 remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -71,7 +71,7 @@ automation:
     - Gemini (Antigravity)
     framework: Antigravity
     tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, Rust nanoda_bin 0.4.19, -DwarningAsError=true.
-  notes: AI-assisted formalization under human mathematical oversight; zero sorry, zero native_decide.
+  notes: AI-assisted work. See RELEASE_EVIDENCE.md for the current checks and their limits.
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 (-DwarningAsError=true), leanchecker --fresh, Rust nanoda_bin 0.4.19, and Ubuntu CI.
+  notes: AI-assisted work. See RELEASE_EVIDENCE.md for the current checks and their limits.

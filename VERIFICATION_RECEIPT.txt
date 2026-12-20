@@ -1,6 +1,9 @@
+Historical log with machine paths redacted. The Rust replay records a pretty-printer error.
+See RELEASE_EVIDENCE.md for the current checks.
+
 === MULTI-KERNEL VERIFICATION RECEIPT: MultistateTowers ===
-Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\19_multistate_k4_k5_towers_and_bregman
-Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+Package: erdos142-multistate-k4-k5-towers
+Toolchain: Lean 4.35.0
 [PASS] lake build: exit=0 (0.20s)
 [PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.80s)
 'MultistateTowers.DigitLiftK4.k4_cost_vanishes_on_affine' depends on axioms: [propext, Quot.sound]
