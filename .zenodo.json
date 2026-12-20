@@ -1,7 +1,7 @@
 {
-  "title": "Shattering the k=4 Two-Band Barrier (rho* = 5/9) and k=6 Two-Band Optimum (rho_4 = 11/18) via Palindromic Label-Histogram Lifts, Universal Odd-Group Bregman Stability, and 2D Corners Reflected-Tower Transfer",
+  "title": "Multistate constructions for arithmetic progressions and a second variation identity",
   "upload_type": "software",
-  "description": "Shattering the k=4 Two-Band Barrier (rho* = 5/9) and k=6 Two-Band Optimum (rho_4 = 11/18) via Palindromic Label-Histogram Lifts, Universal Odd-Group Bregman Stability, and 2D Corners Reflected-Tower Transfer. Standalone zero-Mathlib Lean 4.35.0 formalization (MultistateTowers, 14 kernel-audited main theorems covering Erdős Problem #142 High-Strangeness Anomalies #09, #20, #35, and #36), verified by Lean 4.35.0 (-DwarningAsError=true), official leanchecker --fresh, independent Rust kernel nanoda_bin 0.4.19, live false-proposition tamper rejection, independent non-Lean computational oracle, and automated Ubuntu GitHub Actions CI. Includes frozen AMS-LaTeX white paper PDF, clean arXiv source bundle, SHA-256 checksum manifest, DigiCert RFC 3161 TSA timestamp, and Software Heritage archival snapshot (swh:1:snp:a97bc9b2e6aba7b072152ca64b001df5a8de2701). Authored by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Transparent AI-assistance disclosure: AI-assisted mathematical exploration, Lean 4 proof engineering, oracle scripting, and LaTeX typesetting were conducted under human mathematical direction and independent multi-kernel verification. Preprint (not peer reviewed); Erdős Problem #142 remains strictly OPEN. Dual-licensed: Apache-2.0 (Lean proofs, scripts, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "description": "Multistate constructions for arithmetic progressions and a second variation identity. Lean 4.35.0 research software. The five comparator targets concern a second variation, affine and quadratic cost identities, a projection and a comparison with 3/5. A comparison within this family cannot establish global optimality. AI-assisted preprint accompanying a study related to Erdős problem 142. No solution, priority or external peer review is claimed. Code under Apache-2.0 and papers under CC BY 4.0.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -23,11 +23,6 @@
     {
       "identifier": "https://github.com/0thernes/erdos142-multistate-k4-k5-towers",
       "relation": "isSupplementTo",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://archive.softwareheritage.org/swh:1:snp:a97bc9b2e6aba7b072152ca64b001df5a8de2701",
-      "relation": "isIdenticalTo",
       "scheme": "url"
     }
   ],

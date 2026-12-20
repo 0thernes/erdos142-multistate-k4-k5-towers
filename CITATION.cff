@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
-title: "Shattering the k=4 Two-Band Barrier (rho* = 5/9) and k=6 Two-Band Optimum (rho_4 = 11/18) via Palindromic Label-Histogram Lifts, Universal Odd-Group Bregman Stability, and 2D Corners Reflected-Tower Transfer"
-version: "1.0.0"
-date-released: "2026-12-15"
+title: "Multistate constructions for arithmetic progressions and a second variation identity"
+version: "1.0.1"
+commit: "0fb5260e59e8666c365df1d2e7c1bd8e813eceac"
+date-released: "2026-12-16"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"

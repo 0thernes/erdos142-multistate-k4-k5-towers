@@ -1,4 +1,11 @@
-# k=4 (5/9) & 4-Band k=6 (11/18) Lifts, Odd-Group Bregman Stability & 2D Corners
+# Multistate constructions for arithmetic progressions and a second variation identity
+
+[Release evidence and replication](RELEASE_EVIDENCE.md) · [Library reports](MultistateTowers/VerifyAxioms.lean) · [Comparator solution](Solution.lean)
+
+**Scope of the current review.** The five comparator targets concern a second variation, affine and quadratic cost identities, a projection and a comparison with 3/5. A comparison within this family cannot establish global optimality. The older study below includes historical terminology. The exact theorem statements determine the proof scope. This edition makes no claim of priority or independent peer review.
+
+## Original study
+
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-multistate-k4-k5-towers](https://github.com/0thernes/erdos142-multistate-k4-k5-towers)  
